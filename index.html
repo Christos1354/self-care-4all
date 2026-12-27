@@ -2,6 +2,7 @@
 <html lang="el">
 <head>
 <meta charset="UTF-8">
+<script>/* 27-12-2026: ανοίγει στα ελληνικά. Κύπρος, Ελλάδα ή συσκευή στα ελληνικά: σε κάθε νέο άνοιγμα. Αλλού: κρατά τη γλώσσα που διάλεξε ο ίδιος ο επισκέπτης */(function(){try{var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}var home=/Nicosia|Famagusta|Athens/.test(z)||/^el/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''),K={'il_lang':'el'};for(var k in K){if(sessionStorage.getItem('anoigma-'+k))continue;sessionStorage.setItem('anoigma-'+k,'1');if(home||localStorage.getItem(k)===null)localStorage.setItem(k,K[k])}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1165,16 +1166,7 @@ const LANGS=(()=>{const L=[['el','Ελληνικά'],['en','English'],['af','Afr
   return L.slice(0,2).concat(L.slice(2).sort((a,b)=>a[1].localeCompare(b[1])))})();
 const RTL=['ar','he','fa','ur','ps','sd','ug','yi','dv','ckb'];
 let LANG='';try{LANG=localStorage.getItem('il_lang')||''}catch(e){}
-if(!LANGS.some(l=>l[0]===LANG)){
-  LANG='en';
-  const alias={iw:'he',tl:'fil',jw:'jv',nb:'no',nn:'no','zh-hk':'zh-tw','zh-mo':'zh-tw','zh-hant':'zh-tw','zh-cn':'zh','zh-sg':'zh','zh-hans':'zh'};
-  const has=c=>LANGS.some(l=>l[0]===c);
-  for(const raw of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'el'])){
-    const c=String(raw).toLowerCase(),b=c.split('-')[0];
-    const pick=[c,alias[c],alias[b],b].find(x=>x&&has(x));
-    if(pick){LANG=pick;break}
-  }
-}
+if(!LANGS.some(l=>l[0]===LANG))LANG='el'; /* 27-12-2026: πρώτα ελληνικά */
 document.documentElement.lang=LANG;if(RTL.includes(LANG))document.documentElement.dir='rtl';
 function setLang(v){try{localStorage.setItem('il_lang',v)}catch(e){}location.reload()}
 let TC={};try{TC=JSON.parse(localStorage.getItem('il_tc_'+LANG)||'{}')}catch(e){TC={}}

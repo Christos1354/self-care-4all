@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="Self-care">
-<!-- Self-care · Έκδοση: 29-12-2026 · σταθερό γαλάζιο πλαίσιο, χρυσά γράμματα που ανασαίνουν · προηγούμενη: 30-11-2026 (2η) · Ημερολόγιο σε δική του σελίδα, 20 νέα σε κάθε ενότητα -->
+<!-- Self-care · Έκδοση: 29-12-2026 (2η) · σταθερό γαλάζιο πλαίσιο, χρυσά γράμματα που ανασαίνουν · προηγούμενη: 30-11-2026 (2η) · Ημερολόγιο σε δική του σελίδα, 20 νέα σε κάθε ενότητα -->
 <style>
 :root{
   --bg:#FFF8EE; --ink:#2B2B3A; --soft:#5E5E72;
@@ -1208,7 +1208,7 @@ function header(title,sub,backTo,right){
   return `<div class="top"><select class="langsel notranslate" aria-label="Language" onchange="setLang(this.value)">${LANGS.map(l=>`<option value="${l[0]}"${l[0]===LANG?' selected':''}>🌐 ${l[1]}</option>`).join('')}</select>${backTo?`<button class="back" onclick="go('${backTo}')">← Πίσω</button>`:''}${right?`<div class="hrow"><h1>${title}</h1>${right}</div>`:`<h1>${title}</h1>`}${sub?`<p>${sub}</p>`:''}</div>`;
 }
 function foot(){
-  return `<div class="foot">Self-care · Χρίστος · <a href="#" onclick="writeMe();return false">✏ Γράψε μου</a><br>Δεν είμαστε γιατροί και δεν αντικαθιστούμε τον ψυχολόγο ή τον γιατρό.</div>`;
+  return `<div class="foot">Self-care · Χρίστος · <a href="#" onclick="writeMe();return false">✏ Γράψε μου</a><br>Αυτή η εφαρμογή σε στηρίζει. Δεν είμαστε γιατροί και δεν αντικαθιστούμε τον γιατρό ή τον ψυχολόγο.</div>`;
 }
 function writeMe(){
   const a=['cyp11111','gmail.com'].join('@');

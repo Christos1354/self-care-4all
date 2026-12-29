@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="Self-care">
-<!-- Self-care · Έκδοση: 27-12-2026 · σταθερό γαλάζιο πλαίσιο, χρυσά γράμματα που ανασαίνουν · προηγούμενη: 30-11-2026 (2η) · Ημερολόγιο σε δική του σελίδα, 20 νέα σε κάθε ενότητα -->
+<!-- Self-care · Έκδοση: 29-12-2026 · σταθερό γαλάζιο πλαίσιο, χρυσά γράμματα που ανασαίνουν · προηγούμενη: 30-11-2026 (2η) · Ημερολόγιο σε δική του σελίδα, 20 νέα σε κάθε ενότητα -->
 <style>
 :root{
   --bg:#FFF8EE; --ink:#2B2B3A; --soft:#5E5E72;
@@ -1208,7 +1208,7 @@ function header(title,sub,backTo,right){
   return `<div class="top"><select class="langsel notranslate" aria-label="Language" onchange="setLang(this.value)">${LANGS.map(l=>`<option value="${l[0]}"${l[0]===LANG?' selected':''}>🌐 ${l[1]}</option>`).join('')}</select>${backTo?`<button class="back" onclick="go('${backTo}')">← Πίσω</button>`:''}${right?`<div class="hrow"><h1>${title}</h1>${right}</div>`:`<h1>${title}</h1>`}${sub?`<p>${sub}</p>`:''}</div>`;
 }
 function foot(){
-  return `<div class="foot">Self-care · Χρίστος · <a href="#" onclick="writeMe();return false">✏ Γράψε μου</a><br>Στηρίζει, δεν αντικαθιστά τον ψυχολόγο ή τον γιατρό.</div>`;
+  return `<div class="foot">Self-care · Χρίστος · <a href="#" onclick="writeMe();return false">✏ Γράψε μου</a><br>Δεν είμαστε γιατροί και δεν αντικαθιστούμε τον ψυχολόγο ή τον γιατρό.</div>`;
 }
 function writeMe(){
   const a=['cyp11111','gmail.com'].join('@');
@@ -1313,7 +1313,6 @@ help(){
   const t=(n,txt)=>`<a class="tel" href="tel:${n}"><b>${n}</b><span>${txt}</span></a>`;
   return header('📞 Πού βρίσκω βοήθεια','Το να ζητάς βοήθεια είναι πράξη θάρρους.','tools')+
   `<div class="wrap">
-   <div class="card" style="border-left-color:var(--rose)"><p><b>Αν νιώθεις ότι δεν αντέχεις ή σκέφτεσαι να κάνεις κακό στον εαυτό σου, κάλεσε τώρα.</b> Δεν είσαι μόνος.</p></div>
    <div class="card"><h2>🇨🇾 Κύπρος</h2>
     ${t('112','Έκτακτη ανάγκη')}
     ${t('1410','Γραμμή Επικοινωνίας, Συμβουλευτικής και Στήριξης (Οργανισμός Νεολαίας) — για παιδιά, εφήβους και ενήλικες, ανώνυμα και δωρεάν')}
@@ -1332,6 +1331,7 @@ help(){
     <ul><li>Όταν ο φόβος ή η λύπη κρατούν πάνω από δύο εβδομάδες.</li><li>Όταν χαλάει ο ύπνος, η όρεξη ή η υγεία σου.</li><li>Όταν δεν χαίρεσαι πια τίποτα.</li><li>Όταν σκέφτεσαι ότι δεν αξίζει να ζεις.</li></ul>
     <p>Ένας ψυχολόγος ή ο γιατρός σου μπορεί να βοηθήσει πολύ. Η Γνωσιακή-Συμπεριφορική Θεραπεία έχει πολύ καλά αποτελέσματα για το άγχος.</p></div>
    <p class="note">Οι αριθμοί ελέγχθηκαν τον Νοέμβριο του 2026. Ώρες και αριθμοί μπορεί να αλλάξουν.</p>
+   <div class="card" style="border-left-color:var(--rose)"><p><b>Αν νιώθεις ότι δεν αντέχεις ή σκέφτεσαι να κάνεις κακό στον εαυτό σου, κάλεσε τώρα έναν από τους παραπάνω αριθμούς.</b> Δεν είσαι μόνος.</p></div>
   </div>`;
 },
 thoughts(){
